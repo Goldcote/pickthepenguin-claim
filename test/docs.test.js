@@ -27,3 +27,12 @@ test('one version: the package’s, the code’s and the README’s', () => {
 test('no dashes stand in for words', () => {
   for (const f of ['README.md', 'WALLET.md', 'HOW-WE-CHECK.md']) assert.doesNotMatch(read(f), /[—–]/, f);
 });
+
+test('the check command people are given runs exactly this release', () => {
+  const pinned = `npx github:Goldcote/pickthepenguin-claim#v${VERSION} `;
+  for (const f of ['README.md', 'HOW-WE-CHECK.md', 'bin/check.js']) {
+    const t = read(f);
+    assert.ok(t.includes(pinned), f);
+    assert.doesNotMatch(t, /npx github:Goldcote\/pickthepenguin-claim /, f); // (never without its version)
+  }
+});
